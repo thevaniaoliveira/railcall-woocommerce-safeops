@@ -1,0 +1,415 @@
+{
+  "slug": "thevaniaoliveira/woocommerce",
+  "version": "1.0.0",
+  "description": "Governed WooCommerce operations for orders, products, inventory and commerce workflows.",
+  "provider": "woocommerce-direct",
+  "credential_spec": {
+    "provider": "woocommerce-direct",
+    "category": "E-commerce",
+    "name": "WooCommerce",
+    "required": [
+      "base_url",
+      "consumer_key",
+      "consumer_secret"
+    ],
+    "shape": "dict",
+    "risk": "medium",
+    "read_write": "write"
+  },
+  "requires": {
+    "network": [
+      "*"
+    ],
+    "subprocess": false,
+    "filesystem_writes": []
+  },
+  "commands": [
+    {
+      "id": "woocommerce.products_search",
+      "title": "Search WooCommerce products",
+      "description": "Search products by text or SKU and return a compact normalized result.",
+      "provider": "woocommerce-direct",
+      "risk": "low",
+      "mode": "read",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "search": {
+          "type": "string",
+          "required": false
+        },
+        "sku": {
+          "type": "string",
+          "required": false
+        },
+        "page": {
+          "type": "number",
+          "required": false,
+          "default": 1
+        },
+        "per_page": {
+          "type": "number",
+          "required": false,
+          "default": 20
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "provider": "string",
+        "operation": "string",
+        "count": "number",
+        "page": "number",
+        "per_page": "number",
+        "total": "number",
+        "total_pages": "number",
+        "attempts": "number",
+        "products": "array"
+      },
+      "side_effects": "none"
+    },
+    {
+      "id": "woocommerce.products_match",
+      "title": "Match WooCommerce products",
+      "description": "Discover live products and deterministically match generic required and preferred WooCommerce attributes.",
+      "provider": "woocommerce-direct",
+      "risk": "low",
+      "mode": "read",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "search": {
+          "type": "string",
+          "required": false,
+          "help": "Optional WooCommerce product search used to bound discovery."
+        },
+        "category": {
+          "type": "string",
+          "required": false,
+          "help": "Optional required category name or slug."
+        },
+        "required_attributes": {
+          "type": "object",
+          "required": false,
+          "help": "Attribute names mapped to one acceptable value or an array of acceptable values. Missing evidence eliminates a definitive match."
+        },
+        "preferred_attributes": {
+          "type": "object",
+          "required": false,
+          "help": "Attribute names mapped to preferred value or values. Preferences rank but never eliminate."
+        },
+        "budget_max": {
+          "type": "number",
+          "required": false,
+          "help": "Maximum current product price in the store currency."
+        },
+        "stock_required": {
+          "type": "string",
+          "required": false,
+          "default": "yes",
+          "options": [
+            "yes",
+            "no"
+          ],
+          "help": "When yes, products not currently in stock are eliminated."
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "provider": "string",
+        "operation": "string",
+        "criteria": "object",
+        "best_match": "object",
+        "alternatives": "array",
+        "not_recommended": "array",
+        "provenance": "array"
+      },
+      "side_effects": "none"
+    },
+    {
+      "id": "woocommerce.product_get",
+      "title": "Get a WooCommerce product",
+      "description": "Retrieve one product by its numeric WooCommerce product ID.",
+      "provider": "woocommerce-direct",
+      "risk": "low",
+      "mode": "read",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "product_id": {
+          "type": "number",
+          "required": true
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "provider": "string",
+        "operation": "string",
+        "attempts": "number",
+        "product": "object"
+      },
+      "side_effects": "none"
+    },
+    {
+      "id": "woocommerce.inventory_analyze",
+      "title": "Analyze WooCommerce inventory",
+      "description": "Calculate low-stock state, observed sales velocity, days of cover and lead-time risk for selected products without customer PII.",
+      "provider": "woocommerce-direct",
+      "risk": "low",
+      "mode": "read",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "product_ids": {
+          "type": "array",
+          "required": true,
+          "help": "One to twenty numeric WooCommerce product IDs."
+        },
+        "low_stock_threshold": {
+          "type": "number",
+          "required": false,
+          "default": 5
+        },
+        "window_days": {
+          "type": "number",
+          "required": false,
+          "default": 30
+        },
+        "lead_time_days": {
+          "type": "number",
+          "required": false
+        },
+        "safety_stock_days": {
+          "type": "number",
+          "required": false,
+          "help": "Optional safety horizon added to lead time; no purchase quantity is invented."
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "provider": "string",
+        "operation": "string",
+        "window_days": "number",
+        "sample_truncated": "boolean",
+        "products": "array",
+        "provenance": "array"
+      },
+      "side_effects": "none"
+    },
+    {
+      "id": "woocommerce.orders_list",
+      "title": "List WooCommerce orders",
+      "description": "List orders with bounded pagination and optional status or product filters, without customer PII.",
+      "provider": "woocommerce-direct",
+      "risk": "low",
+      "mode": "read",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "status": {
+          "type": "string",
+          "required": false
+        },
+        "product_id": {
+          "type": "number",
+          "required": false
+        },
+        "page": {
+          "type": "number",
+          "required": false,
+          "default": 1
+        },
+        "per_page": {
+          "type": "number",
+          "required": false,
+          "default": 20
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "provider": "string",
+        "operation": "string",
+        "count": "number",
+        "page": "number",
+        "per_page": "number",
+        "total": "number",
+        "total_pages": "number",
+        "attempts": "number",
+        "orders": "array"
+      },
+      "side_effects": "none"
+    },
+    {
+      "id": "woocommerce.order_get",
+      "title": "Get a WooCommerce order",
+      "description": "Retrieve one order by ID with compact commerce fields and no customer PII.",
+      "provider": "woocommerce-direct",
+      "risk": "low",
+      "mode": "read",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "order_id": {
+          "type": "number",
+          "required": true
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "provider": "string",
+        "operation": "string",
+        "attempts": "number",
+        "order": "object"
+      },
+      "side_effects": "none"
+    },
+    {
+      "id": "woocommerce.product_update_stock",
+      "title": "Update WooCommerce product stock",
+      "description": "Update stock only when the current quantity still matches the operator-approved expected value.",
+      "provider": "woocommerce-direct",
+      "risk": "medium",
+      "mode": "write_requires_approval",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "product_id": {
+          "type": "number",
+          "required": true
+        },
+        "expected_stock_quantity": {
+          "type": "number",
+          "required": true
+        },
+        "new_stock_quantity": {
+          "type": "number",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "status": "string",
+        "provider": "string",
+        "operation": "string",
+        "product_id": "number",
+        "old_stock_quantity": "number",
+        "new_stock_quantity": "number",
+        "confirmed_stock_quantity": "number",
+        "mutation_performed": "boolean"
+      },
+      "side_effects": "external"
+    },
+    {
+      "id": "woocommerce.product_update_price",
+      "title": "Update WooCommerce product regular price",
+      "description": "Update regular price only when the current price still matches the operator-approved expected value.",
+      "provider": "woocommerce-direct",
+      "risk": "high",
+      "mode": "write_requires_approval",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "product_id": {
+          "type": "number",
+          "required": true
+        },
+        "expected_regular_price": {
+          "type": "string",
+          "required": true
+        },
+        "new_regular_price": {
+          "type": "string",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "status": "string",
+        "provider": "string",
+        "operation": "string",
+        "product_id": "number",
+        "old_regular_price": "string",
+        "new_regular_price": "string",
+        "confirmed_regular_price": "string",
+        "mutation_performed": "boolean"
+      },
+      "side_effects": "external"
+    },
+    {
+      "id": "woocommerce.order_update_status",
+      "title": "Update WooCommerce order status",
+      "description": "Change an order status only when its current status still matches the operator-approved expected value.",
+      "provider": "woocommerce-direct",
+      "risk": "high",
+      "mode": "write_requires_approval",
+      "requires": [
+        "woocommerce-direct"
+      ],
+      "preview": true,
+      "receipt_required": true,
+      "input_schema": {
+        "order_id": {
+          "type": "number",
+          "required": true
+        },
+        "expected_status": {
+          "type": "string",
+          "required": true
+        },
+        "new_status": {
+          "type": "string",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": false
+        }
+      },
+      "output_schema": {
+        "ok": "boolean",
+        "status": "string",
+        "provider": "string",
+        "operation": "string",
+        "order_id": "number",
+        "old_status": "string",
+        "new_status": "string",
+        "confirmed_status": "string",
+        "mutation_performed": "boolean"
+      },
+      "side_effects": "external"
+    }
+  ],
+  "license_required": false,
+  "publisher_pubkey": "8adaf743113fec87d88d0126245a9273a3ca0ec37aa9a0b20480092a49eaabf9"
+}
