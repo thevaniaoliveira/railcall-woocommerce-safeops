@@ -2,19 +2,20 @@
 
 ## Frozen release baseline
 
-- Module: `thevaniaoliveira/woocommerce` v1.0.0 hardening candidate (version intentionally not bumped until public URLs exist)
+- Module: `thevaniaoliveira/woocommerce` v1.0.1 release candidate
 - RailCall: official isolated Station v1.5.0
 - Spec: v1 single-file
 - Commands: 9/9 loaded and wired
 - Manifest mode/risk: 9/9 complete
 - Local module signature: PASS
 - Test store: `https://staging.we3dmakers.pt` only for writes
+- Marketplace check-only lint: 0 errors, 0 warnings ([sanitized response](evidence/lint-v1.0.1.json))
 
 Current candidate hashes:
 
-- `module.json`: `076d12c29bafa1bd987ad094af23e38da91681a96d70b41593415e73c390b549`
+- `module.json`: `1b162d170eaaea636af5db04485e24cf9aa81946d1359db420c5e1591bbc62b5`
 - `handler.py`: `b8aafb85fbb634ed94e36a0485bd62cc6ae3e35b8f48019db4db41867b664784`
-- `module.sig`: `c35b31fe55a258c3cee131337f9014270319744120eb7f06a299f7a13011948c`
+- `module.sig`: `fd6d41ed0f9c7824dc0be51d197283ef4825d242e9a73f4dbfb9364678be5ad5`
 
 ## Automated unit/security tests
 
@@ -49,7 +50,7 @@ No write was made outside staging. No blind write retry occurred.
 
 ## Receipts
 
-Fresh v1.5 run: 72/72 command receipts verified offline. This includes 23 executed receipts, 24 previews, 24 approvals, and one signed `failed_safely` second-store timeout. Secret scans found no consumer credential or Authorization header in the Preview or execution response examined.
+Final v1.0.1 gate: 165/165 receipts in the isolated v1.5 workspace verified offline with the official `railcall verify` command. The final regression added all nine real staging executions, governed apply/restore operations, and three signed stale refusals. Secret scans found no consumer credential or Authorization header in the Preview or execution response examined.
 
 ## Second-store portability
 

@@ -37,7 +37,7 @@ railcall verify <receipt-path>
 
 The signed handler derives one exact HTTPS origin only from the local vault credential. It pins public DNS/IP answers per request, uses fixed WooCommerce paths, blocks cross-origin or downgrade redirects, never accepts a destination input, disables subprocess and filesystem writes, bounds responses, and never blindly retries a potentially sent write.
 
-See [SECURITY.md](SECURITY.md) for the threat model and [TESTS.md](TESTS.md) for reproducible evidence: Station v1.5.0, 9/9 real staging commands, 34/34 unit/security tests, three stale refusals with zero stale mutations, and offline receipt verification.
+See [SECURITY.md](SECURITY.md) for the threat model, [TESTS.md](TESTS.md) for reproducible evidence, and the [75-second real demo](https://github.com/thevaniaoliveira/railcall-woocommerce-safeops/releases/download/evidence-v1.0.1/woocommerce-safeops-evidence.mp4): Station v1.5.0, 9/9 real staging commands, 34/34 unit/security tests, three stale refusals with zero stale mutations, and 165/165 receipts verified offline.
 
 Known limits: the store URL must be an HTTPS origin; matching quality depends on structured store attributes; the current complete second-store re-run is not claimed because TCP/443 from the test machine timed out before TLS.
 

@@ -1,6 +1,14 @@
 {
   "slug": "thevaniaoliveira/woocommerce",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "category": "Revenue",
+  "homepage": "https://github.com/thevaniaoliveira/railcall-woocommerce-safeops",
+  "tests_url": "https://github.com/thevaniaoliveira/railcall-woocommerce-safeops/blob/main/TESTS.md",
+  "video_url": "https://github.com/thevaniaoliveira/railcall-woocommerce-safeops/releases/download/evidence-v1.0.1/woocommerce-safeops-evidence.mp4",
+  "provider_list": [
+    "woocommerce-direct"
+  ],
+  "irreversible_effects": true,
   "description": "Governed WooCommerce operations for orders, products, inventory and commerce workflows.",
   "provider": "woocommerce-direct",
   "credential_spec": {
