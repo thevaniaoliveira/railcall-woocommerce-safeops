@@ -2,20 +2,35 @@
 
 ## Frozen release baseline
 
-- Module: `thevaniaoliveira/woocommerce` v1.0.1 release candidate
+- Module: **WooCommerce SafeOps v1.0.2** (`thevaniaoliveira/woocommerce`)
 - RailCall: official isolated Station v1.5.0
 - Spec: v1 single-file
 - Commands: 9/9 loaded and wired
+- Schemas: 9/9 commands declare input and output schemas
 - Manifest mode/risk: 9/9 complete
 - Local module signature: PASS
 - Test store: `https://staging.we3dmakers.pt` only for writes
-- Marketplace check-only lint: 0 errors, 0 warnings ([sanitized response](evidence/lint-v1.0.1.json))
+- Marketplace check-only lint: 0 errors, 0 warnings ([sanitized response](evidence/lint-v1.0.2.json))
 
-Current candidate hashes:
+Submitted v1.0.2 hashes:
 
-- `module.json`: `1b162d170eaaea636af5db04485e24cf9aa81946d1359db420c5e1591bbc62b5`
+- `module.json`: `4bd6283003272baba26379c043603d74f0e6bf393db80983d9c19aaa6b3341b6`
 - `handler.py`: `b8aafb85fbb634ed94e36a0485bd62cc6ae3e35b8f48019db4db41867b664784`
-- `module.sig`: `fd6d41ed0f9c7824dc0be51d197283ef4825d242e9a73f4dbfb9364678be5ad5`
+- `module.sig`: `658edbaf4ee05b1f1a32fcc9b3c4e58bfd0bffeb9501df893d11a2f0a36bb3b7`
+- Marketplace payload: `4ae697964258f93d325ae13bdda8e4182a5c349d07d7374a4222e10e14221f81`
+
+## Evidence summary
+
+- 9/9 commands, 9/9 schemas, and 9/9 mode+risk: PASS;
+- 34/34 unit/security tests: PASS;
+- all nine commands executed against the real WooCommerce staging API;
+- stock, price, and order-status apply/restore: PASS;
+- stale approval refusal: 3/3, with zero stale mutations;
+- `CredentialBoundEgress`: PASS;
+- unauthorized destination: BLOCKED with zero accepted connections and zero application bytes;
+- redirects and IPv4/IPv6 DNS-to-socket pinning: PASS;
+- receipts: 165/165 verified offline;
+- bundle, output, Preview, and receipt secret scans: PASS.
 
 ## Automated unit/security tests
 
@@ -50,7 +65,7 @@ No write was made outside staging. No blind write retry occurred.
 
 ## Receipts
 
-Final v1.0.1 gate: 165/165 receipts in the isolated v1.5 workspace verified offline with the official `railcall verify` command. The final regression added all nine real staging executions, governed apply/restore operations, and three signed stale refusals. Secret scans found no consumer credential or Authorization header in the Preview or execution response examined.
+Final v1.0.2 evidence gate: 165/165 receipts in the isolated v1.5 workspace verified offline with the official `railcall verify` command. The submitted v1.0.2 keeps the same tested handler SHA256 shown above; its version-only manifest change was re-signed and the 34/34 unit/security suite was rerun. The evidence includes all nine real staging executions, governed apply/restore operations, and three signed stale refusals. Secret scans found no consumer credential or Authorization header in the Preview or execution response examined.
 
 ## Second-store portability
 

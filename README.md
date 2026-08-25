@@ -2,6 +2,15 @@
 
 WooCommerce SafeOps adds nine signed WooCommerce REST API v3 commands to RailCall. It is for operators who need useful catalogue and order automation without allowing an approved change to overwrite newer store state.
 
+## Evidence & trust
+
+**Current contest submission: v1.0.2** · `contest:2026Q3`
+
+- [Full test evidence → TESTS.md](TESTS.md)
+- [Security model → SECURITY.md](SECURITY.md)
+- [75-second evidence video](https://github.com/thevaniaoliveira/railcall-woocommerce-safeops/releases/download/evidence-v1.0.1/woocommerce-safeops-evidence.mp4)
+- [RailCall Marketplace listing](https://railcall.ai/marketplace/thevaniaoliveira/woocommerce)
+
 ## Command surface
 
 | Command | Class | Purpose |
